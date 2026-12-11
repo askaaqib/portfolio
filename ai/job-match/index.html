@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Match</title><meta name="description" content="Paste a CV and a job description. See which requirements the CV covers and which it does not. Nothing is uploaded."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/job-match/cover.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/job-match">Source on GitHub</a></nav>
+<header><h1>Job Match</h1><p>Paste a CV and a job description. See which requirements the CV covers and which it does not. Nothing is uploaded.</p></header>
+<div class="two"><section class="card"><h2>CV, one fact per line</h2><textarea id="cv"></textarea></section><section class="card"><h2>Job requirements, one per line</h2><textarea id="job"></textarea></section></div>
+<section class="card" style="margin-top:18px"><div class="row"><button class="primary" id="go">Check match</button><span id="status"></span></div><ul id="out" class="row"></ul></section>
+<footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
+</main><script type="module" src="app.js"></script></body></html>

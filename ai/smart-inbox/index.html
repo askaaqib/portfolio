@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Inbox</title><meta name="description" content="Sort support messages into your own categories without training a model."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/smart-inbox/cover.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/smart-inbox">Source on GitHub</a></nav>
+<header><h1>Smart Inbox</h1><p>Sort support messages into your own categories without training a model.</p></header>
+<div class="two"><section class="card"><h2>Messages, one per line</h2><textarea id="msgs"></textarea><h2 style="margin-top:14px">Categories, comma separated</h2><input type="text" id="labels" value="billing and charges, app crashes and bugs, feature suggestions, parcel delivery"><div class="row"><button class="primary" id="go">Sort messages</button></div><p id="status"></p></section>
+<section class="card"><h2>Sorted</h2><ul id="out"></ul></section></div>
+<footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
+</main><script type="module" src="app.js"></script></body></html>

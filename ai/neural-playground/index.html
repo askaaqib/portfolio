@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neural Playground</title><meta name="description" content="A neural network written from scratch in JavaScript. Watch it learn to separate two classes, live."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/neural-playground/cover.png"><link rel="stylesheet" href="style.css"></head>
+<body><main>
+<nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/neural-playground">Source on GitHub</a></nav>
+<header><h1>Neural Playground</h1><p>A neural network written from scratch in JavaScript. Watch it learn to separate two classes, live.</p></header>
+<div class="two"><section class="card"><canvas id="board" width="440" height="440"></canvas></section>
+<section class="card"><h2>Data</h2><div class="row" id="sets"></div><h2 style="margin-top:18px">Training</h2><div class="row"><button class="primary" id="play">Train</button><button id="reset">Reset</button></div>
+<p class="row">Epoch <b id="epoch">0</b> · Loss <b id="loss">-</b> · Accuracy <b id="acc">-</b></p><canvas id="curve" width="420" height="120"></canvas></section></div>
+<footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
+</main><script type="module" src="app.js"></script></body></html>

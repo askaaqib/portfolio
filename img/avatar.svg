@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8fc2ff"/><stop offset=".55" stop-color="#a98bff"/><stop offset="1" stop-color="#ff9cc4"/></linearGradient></defs>
+<rect width="300" height="300" fill="url(#bg)"/>
+<circle cx="48" cy="56" r="14" fill="#fff" opacity=".5"/><circle cx="258" cy="92" r="8" fill="#fff" opacity=".6"/><path d="M236 36l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#fff" opacity=".85"/>
+<path d="M36 300c6-62 52-86 114-86s108 24 114 86z" fill="#1c2442"/>
+<path d="M118 218l32 30 32-30-8-14h-48z" fill="#fff"/><path d="M143 240h14l7 60h-28z" fill="#6d4aff"/>
+<path d="M128 180h44v40l-22 20-22-20z" fill="#c68a62"/>
+<ellipse cx="86" cy="142" rx="11" ry="16" fill="#d39a72"/><ellipse cx="214" cy="142" rx="11" ry="16" fill="#d39a72"/>
+<path d="M88 128c0-48 26-74 62-74s62 26 62 74c0 54-30 86-62 86s-62-32-62-86z" fill="#dca57c"/>
+<path d="M90 146c4 46 30 72 60 72s56-26 60-72c-8 12-14 22-24 24-10-14-24-16-36-12-12-4-26-2-36 12-10-2-16-12-24-24z" fill="#2a1d18"/>
+<path d="M132 176q18 14 36 0q-18 5-36 0z" fill="#fff"/>
+<path d="M84 128c-6-56 26-88 70-88 40 0 70 22 62 84-6-22-10-30-18-40-26 14-66 16-92 4-12 8-18 22-22 40z" fill="#241a16"/>
+<path d="M108 112q16-9 32-1M160 111q16-8 32 1" stroke="#241a16" stroke-width="6" fill="none" stroke-linecap="round"/>
+<circle cx="125" cy="132" r="6" fill="#241a16"/><circle cx="175" cy="132" r="6" fill="#241a16"/><circle cx="127" cy="130" r="2" fill="#fff"/><circle cx="177" cy="130" r="2" fill="#fff"/>
+<path d="M150 134q-6 18 1 22" stroke="#b97f58" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

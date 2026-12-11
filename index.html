@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -15,7 +15,7 @@
 <style>
 :root{color-scheme:light;--ink:#0b1020;--soft:#566079;--faint:#8b93a9;--bg:#f5f6fb;--blue:#0a7aff;--violet:#6d4aff;--pink:#ff5fa2;
   --grad:linear-gradient(100deg,var(--blue),var(--violet) 52%,var(--pink));
-  --glass:rgba(255,255,255,.66);--edge:rgba(255,255,255,.95);
+  --surface:#fff;--glass:rgba(255,255,255,.66);--edge:rgba(255,255,255,.95);
   --shadow:0 1px 2px rgba(20,30,70,.05),0 14px 36px -14px rgba(40,50,120,.20);
   --lift:0 2px 6px rgba(20,30,70,.06),0 40px 80px -28px rgba(60,50,160,.34);
   --spring:cubic-bezier(.2,.9,.25,1.15);--ease:cubic-bezier(.2,.8,.2,1)}
@@ -47,7 +47,7 @@ img{max-width:100%;height:auto}
 nav{position:fixed;z-index:20;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px;border-radius:999px;white-space:nowrap;animation:drop .9s var(--spring) both}
 @keyframes drop{from{opacity:0;transform:translate(-50%,-30px) scale(.9)}}
 nav a{padding:8px 15px;border-radius:999px;font-size:14px;font-weight:600;color:var(--soft);transition:background .3s,color .3s}
-nav a:hover,nav a.on{background:#fff;color:var(--ink);box-shadow:0 2px 10px -3px rgba(30,40,100,.18)}
+nav a:hover,nav a.on{background:var(--surface);color:var(--ink);box-shadow:0 2px 10px -3px rgba(30,40,100,.18)}
 nav .logo{background:var(--ink);color:#fff;padding:8px 12px}
 nav a.logo:hover{background:var(--ink);color:#fff}
 nav .cta,nav .cta:hover{background:var(--ink);color:#fff}
@@ -75,7 +75,7 @@ h1 span{display:block;font-size:.72em;margin-top:.12em;padding-bottom:.06em}
 /* 3D stage */
 .stage{perspective:1600px;margin:46px auto 0;max-width:980px;position:relative}
 .rig{position:relative;transform-style:preserve-3d;transform:rotateX(var(--rx,14deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
-.window{border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--edge);box-shadow:var(--lift)}
+.window{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--edge);box-shadow:var(--lift)}
 .bar{display:flex;align-items:center;gap:7px;padding:12px 16px;background:linear-gradient(#fff,#f3f4f9);border-bottom:1px solid #e8eaf2}
 .bar i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.bar i:nth-child(2){background:#febc2e}.bar i:nth-child(3){background:#28c840}
 .bar b{margin:auto;font-size:12px;font-weight:500;color:var(--faint);background:#eceef5;border-radius:8px;padding:3px 30px}
@@ -129,13 +129,13 @@ h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:720;margin:8px 0 12px}
 .feature:hover .shot{transform:translateZ(60px) rotateY(0)}
 .shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:#fff;border:1px solid #e7e9f3;color:var(--soft)}
+.tags span{font-size:13px;font-weight:600;padding:5px 12px;border-radius:999px;background:var(--surface);border:1px solid #e7e9f3;color:var(--soft)}
 
 /* skills */
 .seg{position:relative;display:grid;grid-template-columns:repeat(4,1fr);max-width:620px;margin:0 auto 26px;padding:5px;border-radius:999px}
 .seg button{position:relative;z-index:1;border:0;background:none;font:600 14.5px/1 inherit;font-family:inherit;color:var(--soft);padding:12px 4px;border-radius:999px;cursor:pointer}
 .seg button[aria-selected=true]{color:var(--ink)}
-.seg i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:#fff;box-shadow:0 4px 14px -4px rgba(30,40,100,.25);transition:transform .55s var(--spring)}
+.seg i{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px)/4);border-radius:999px;background:var(--surface);box-shadow:0 4px 14px -4px rgba(30,40,100,.25);transition:transform .55s var(--spring)}
 .panel{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:760px;margin:auto;min-height:130px;align-content:flex-start}
 .panel[hidden]{display:none}
 .panel span{padding:13px 22px;border-radius:18px;font-weight:600;animation:pop .6s var(--spring) both;animation-delay:calc(var(--n)*55ms)}
@@ -174,19 +174,19 @@ h1 .grad{animation:sheen 7s ease-in-out infinite alternate,rise 1s var(--ease) .
 .feature:hover .flow{transform:translateZ(60px) rotateY(0)}
 .cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .cols div{height:238px;border-radius:14px;background:#e9ebf5;padding:10px 8px;font-size:11px;font-weight:700;color:var(--soft)}
-.cols div::after{content:"";display:block;margin-top:118px;height:62px;border-radius:10px;background:#fff;opacity:.65}
-.mover{position:absolute;top:56px;left:16px;width:calc((100% - 56px)/4);height:100px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 14px 28px -10px rgba(60,50,160,.45);font-size:11px;line-height:1.45;color:var(--soft);transition:transform .8s var(--spring)}
+.cols div::after{content:"";display:block;margin-top:118px;height:62px;border-radius:10px;background:var(--surface);opacity:.65}
+.mover{position:absolute;top:56px;left:16px;width:calc((100% - 56px)/4);height:100px;padding:10px;border-radius:12px;background:var(--surface);box-shadow:0 14px 28px -10px rgba(60,50,160,.45);font-size:11px;line-height:1.45;color:var(--soft);transition:transform .8s var(--spring)}
 .mover b{display:block;color:var(--ink);font-size:12px}
 .mover em{display:inline-block;margin-top:7px;font-style:normal;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;background:var(--violet);transition:background .4s}
 
 .globe{position:relative;height:420px;max-width:640px;margin:0 auto 34px;cursor:grab;touch-action:pan-y;user-select:none}
 .globe:active{cursor:grabbing}
 .globe::before{content:"";position:absolute;inset:8% 20%;border-radius:50%;background:radial-gradient(closest-side,rgba(109,74,255,.2),transparent)}
-.globe span{position:absolute;left:50%;top:50%;padding:9px 17px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:15px;white-space:nowrap;will-change:transform}
+.globe span{position:absolute;left:50%;top:50%;padding:9px 17px;border-radius:999px;background:var(--surface);box-shadow:var(--shadow);font-weight:700;font-size:15px;white-space:nowrap;will-change:transform}
 /* aurora, spotlight, exploded view */
 #aurora{position:absolute;left:0;top:0;width:100%;height:900px;z-index:-1;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
 nav button{border:0;background:rgba(11,16,32,.06);font:600 12px/1 inherit;font-family:inherit;color:var(--soft);padding:9px 11px;border-radius:999px;cursor:pointer}
-dialog{margin:14vh auto auto;width:min(560px,calc(100vw - 28px));border:1px solid var(--edge);border-radius:26px;padding:10px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 50px 120px -30px rgba(30,30,100,.5);color:var(--ink)}
+dialog{margin:14vh auto auto;width:min(560px,calc(100vw - 28px));border:1px solid var(--edge);border-radius:26px;padding:10px;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 50px 120px -30px rgba(30,30,100,.5);color:var(--ink)}
 dialog[open]{animation:spot .45s var(--spring)}
 @keyframes spot{from{opacity:0;transform:translateY(-18px) scale(.94)}}
 dialog::backdrop{background:rgba(30,34,70,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
@@ -202,7 +202,7 @@ dialog input{width:100%;border:0;background:none;font:500 19px inherit;font-fami
 .pin .head{grid-column:1/-1;margin:0 0 10px}
 .layers{list-style:none;display:grid;gap:10px}
 .layers li{padding:16px 20px;border-radius:20px;border:1px solid transparent;opacity:.42;transition:opacity .4s,transform .5s var(--spring),background .4s,box-shadow .4s}
-.layers li.on{opacity:1;background:#fff;box-shadow:var(--shadow);transform:translateX(10px)}
+.layers li.on{opacity:1;background:var(--surface);box-shadow:var(--shadow);transform:translateX(10px)}
 .layers b{display:block}.layers span{font-size:14.5px;color:var(--soft)}
 .explode{height:430px;position:relative;perspective:1800px}
 .iso{position:absolute;left:50%;top:50%;width:min(330px,70%);aspect-ratio:1.25;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(var(--spin,-38deg))}
@@ -248,6 +248,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   .js .reveal{opacity:1;translate:none;scale:1}
 }
 </style>
+<link rel="stylesheet" href="extra.css">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="dots"></div></div>
@@ -262,13 +263,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <symbol id="mobile" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="3"/><path d="M11 18h2"/></symbol>
 </svg>
 
+<canvas id="storm" aria-hidden="true"></canvas>
+<div id="themes" class="glass" role="group" aria-label="Theme"><button data-set="light">☀ Light</button><button data-set="dark">☾ Dark</button><button data-set="storm">⚡ Storm</button></div>
+
 <nav class="glass" aria-label="Main">
   <a class="logo" href="#top">HA</a>
+  <a href="#story">Story</a>
   <a href="#work">Work</a>
   <a href="#projects">Projects</a>
+  <a href="#ai">AI lab</a>
   <a href="#skills">Skills</a>
-  <a class="hide" href="https://github.com/askaaqib">GitHub</a>
-  <button id="find" aria-label="Search this site">Ctrl K</button>
+    <button id="find" aria-label="Search this site">Ctrl K</button>
   <a class="cta" href="#contact">Contact</a>
 </nav>
 <dialog id="spot" aria-label="Search this site"><input id="q" placeholder="Search or jump to…" autocomplete="off" aria-label="Search"><ul id="results" role="listbox"></ul></dialog>
@@ -305,6 +310,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
     <div class="stat card glass reveal" style="--d:.16s"><strong class="grad" data-count="5">5</strong><span>jobs on Upwork</span></div>
     <div class="stat card glass reveal" style="--d:.24s"><strong class="grad">5.0</strong><span>rated Upwork contracts</span></div>
   </div>
+
+  <section id="story" class="wrap">
+    <div class="head reveal"><p class="kicker grad">My story</p><h2>Four chapters so far</h2><p>Scroll, and I will tell it.</p></div>
+    <div class="story">
+      <div class="guide"><div class="face"><img src="img/avatar.svg" alt="Illustrated avatar of Hafiz Aqib Akhtar" width="300" height="300"></div><div class="say glass" id="say" aria-live="polite"></div></div>
+      <ol class="chapters">
+        <li class="chapter" data-say="Hi, I'm Aqib. It started with APIs that had to work for real people."><b class="grad">2016</b><h3>First backends</h3><p>I built the server side and APIs for a job portal at JobsInGTA and an online consulting platform at iAgility.</p></li>
+        <li class="chapter" data-say="Writing an SDK taught me to design code that strangers can trust."><b class="grad">2020</b><h3>Building for other developers</h3><p>At MediaPark I wrote PHP SDKs for blockchain platforms, with PSR-4, strict typing and testing.</p></li>
+        <li class="chapter" data-say="Now the job is also helping other people ship good work."><b class="grad">2022</b><h3>Leading the team</h3><p>At the National IT Board I lead a development team on Laravel APIs for orders, revenue reporting and production tracking.</p></li>
+        <li class="chapter" data-say="Curious? Scroll on. You can run my experiments and even play."><b class="grad">Now</b><h3>Exploring AI</h3><p>I build personal projects with AI-assisted development: browser-based models, a neural network from scratch and a dispatch board.</p></li>
+      </ol>
+    </div>
+  </section>
 
   <section id="work" class="wrap">
     <div class="head reveal">
@@ -377,6 +395,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
     </div>
   </section>
 
+  <section id="ai" class="wrap">
+    <div class="head reveal"><p class="kicker grad">AI lab</p><h2>Five AI experiments</h2><p>Each runs in your browser, with no server or API key. Built with AI-assisted development.</p></div>
+    <div class="bento">
+      <article class="card glass reveal proj s3"><img src="ai/neural-playground/cover.png" alt="Neural Playground cover" loading="lazy" width="1200" height="800"><h3>Neural Playground</h3><p>A neural network written from scratch that learns while you watch.</p>
+        <div class="btns"><a class="btn primary" href="ai/neural-playground/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/neural-playground">Code</a></div></article>
+      <article class="card glass reveal proj s3"><img src="ai/semantic-search/cover.png" alt="Meaning Search cover" loading="lazy" width="1200" height="800"><h3>Meaning Search</h3><p>Finds notes by meaning, with an embedding model in your browser.</p>
+        <div class="btns"><a class="btn primary" href="ai/semantic-search/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/semantic-search">Code</a></div></article>
+      <article class="card glass reveal proj s2"><img src="ai/job-match/cover.png" alt="Job Match cover" loading="lazy" width="1200" height="800"><h3>Job Match</h3><p>Compares a CV with a job description, line by line.</p>
+        <div class="btns"><a class="btn primary" href="ai/job-match/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/job-match">Code</a></div></article>
+      <article class="card glass reveal proj s2"><img src="ai/vision-detect/cover.png" alt="Vision Detect cover" loading="lazy" width="1200" height="800"><h3>Vision Detect</h3><p>Boxes and names the objects in your photo, on your device.</p>
+        <div class="btns"><a class="btn primary" href="ai/vision-detect/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/vision-detect">Code</a></div></article>
+      <article class="card glass reveal proj s2"><img src="ai/smart-inbox/cover.png" alt="Smart Inbox cover" loading="lazy" width="1200" height="800"><h3>Smart Inbox</h3><p>Sorts support messages into categories you choose.</p>
+        <div class="btns"><a class="btn primary" href="ai/smart-inbox/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/smart-inbox">Code</a></div></article>
+    </div>
+  </section>
+
   <section id="inside" class="wrap">
     <div class="pin">
       <div class="head"><p class="kicker grad">Inside Dispatch Board</p><h2>Four layers, one flow</h2><p>Scroll to take it apart.</p></div>
@@ -394,6 +428,17 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
           <div class="plate on" style="background:linear-gradient(135deg,#3aa0ff,#6d4aff)"><span>Next.js<small>interface</small></span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section id="play" class="wrap">
+    <div class="head reveal"><p class="kicker grad">Break time</p><h2>Do you trust your eyes?</h2><p>Three illusions and two puzzles.</p></div>
+    <div class="bento">
+      <article class="card glass reveal illu s2"><svg viewBox="0 0 300 190" role="img" aria-label="Two equal circles that look different"><circle cx="75" cy="95" r="19" fill="#0a7aff"/><circle cx="222" cy="95" r="19" fill="#0a7aff"/><circle class="fade" cx="127" cy="95" r="24" fill="#9aa3c4"/><circle class="fade" cx="101" cy="140" r="24" fill="#9aa3c4"/><circle class="fade" cx="49" cy="140" r="24" fill="#9aa3c4"/><circle class="fade" cx="23" cy="95" r="24" fill="#9aa3c4"/><circle class="fade" cx="49" cy="50" r="24" fill="#9aa3c4"/><circle class="fade" cx="101" cy="50" r="24" fill="#9aa3c4"/><circle class="fade" cx="252" cy="95" r="7" fill="#9aa3c4"/><circle class="fade" cx="237" cy="121" r="7" fill="#9aa3c4"/><circle class="fade" cx="207" cy="121" r="7" fill="#9aa3c4"/><circle class="fade" cx="192" cy="95" r="7" fill="#9aa3c4"/><circle class="fade" cx="207" cy="69" r="7" fill="#9aa3c4"/><circle class="fade" cx="237" cy="69" r="7" fill="#9aa3c4"/><path class="truth" d="M75 76H222M75 114H222" stroke="#10b981" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Which blue dot is bigger?</h3><p>Look, then check.</p><button>Show the proof</button></article>
+      <article class="card glass reveal illu s2"><svg viewBox="0 0 300 190" role="img" aria-label="Two equal lines that look different"><g stroke="#6d4aff" stroke-width="6" fill="none" stroke-linecap="round"><path d="M70 60H230M70 130H230"/><path class="fade" d="M95 38L70 60l25 22M205 38l25 22-25 22M45 108l25 22-25 22M255 108l-25 22 25 22"/></g><path class="truth" d="M70 30V165M230 30V165" stroke="#10b981" stroke-width="2" stroke-dasharray="5 5"/></svg><h3>Which line is longer?</h3><p>Your brain reads the arrows.</p><button>Show the proof</button></article>
+      <article class="card glass reveal illu s2"><svg viewBox="0 0 300 190" role="img" aria-label="Rotating dashed rings"><circle cx="150" cy="95" r="20" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-dasharray="11.0 4.6" class="spinme" style="animation-direction:normal;animation-duration:9s"/><circle cx="150" cy="95" r="38" fill="none" stroke="#6d4aff" stroke-width="7" stroke-dasharray="20.9 8.7" class="spinme" style="animation-direction:reverse;animation-duration:12s"/><circle cx="150" cy="95" r="56" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-dasharray="30.8 12.9" class="spinme" style="animation-direction:normal;animation-duration:15s"/><circle cx="150" cy="95" r="74" fill="none" stroke="#6d4aff" stroke-width="7" stroke-dasharray="40.7 17.0" class="spinme" style="animation-direction:reverse;animation-duration:18s"/><circle cx="150" cy="95" r="90" fill="none" stroke="#ff5fa2" stroke-width="7" stroke-dasharray="49.5 20.7" class="spinme" style="animation-direction:normal;animation-duration:21s"/></svg><h3>Stare at the centre</h3><p>The rings seem to breathe, but their size never changes.</p></article>
+      <article class="card glass reveal play s3"><h3>Put me back together</h3><p>Slide the tiles until the avatar is whole.</p><div class="slide" id="slide"></div><p class="won" id="slidewon" aria-live="polite"></p><button class="act" id="shuffle">Shuffle</button></article>
+      <article class="card glass reveal play s3"><h3>Lights out</h3><p>A tap flips a light and its neighbours. Turn them all off.</p><div class="lamps" id="lamps"></div><p class="won" id="lampwon" aria-live="polite"></p><button class="act" id="deal">New board</button></article>
     </div>
   </section>
 
@@ -643,7 +688,7 @@ addEventListener('scroll', explode, {passive: true}); addEventListener('resize',
 const spot = document.getElementById('spot'), q = document.getElementById('q'), results = document.getElementById('results');
 const go = url => () => location.href = url;
 const commands = [
-  ['Work', 'Section', go('#work')], ['Projects', 'Section', go('#projects')], ['Inside Dispatch Board', 'Section', go('#inside')],
+  ['Story', 'Section', go('#story')], ['AI lab', 'Five experiments', go('#ai')], ['Puzzles and illusions', 'Play', go('#play')], ['Work', 'Section', go('#work')], ['Projects', 'Section', go('#projects')], ['Inside Dispatch Board', 'Section', go('#inside')],
   ['Skills', 'Section', go('#skills')], ['Contact', 'Section', go('#contact')],
   ['Live demo', 'Dispatch Board', go('https://aqib-dispatch-board.netlify.app')], ['GitHub', 'askaaqib', go('https://github.com/askaaqib')],
   ['LinkedIn', 'Profile', go('https://www.linkedin.com/in/askaaqib')], ['Email me', 'askaaqib@gmail.com', go('mailto:askaaqib@gmail.com')],
@@ -674,5 +719,6 @@ spot.addEventListener('click', e => { if (e.target === spot) spot.close(); });
 const track = document.getElementById('track');
 track.innerHTML += track.innerHTML;
 </script>
+<script src="extra.js"></script>
 </body>
 </html>

@@ -1,0 +1,70 @@
+/* themes */
+[data-theme=dark],[data-theme=storm]{color-scheme:dark;--ink:#eef1ff;--soft:#abb4d2;--faint:#7d86a6;--bg:#070a16;--surface:#161c35;--glass:rgba(23,29,56,.64);--edge:rgba(255,255,255,.1);--shadow:0 18px 44px -18px rgba(0,0,0,.7);--lift:0 40px 80px -28px rgba(0,0,0,.85)}
+[data-theme=storm]{--bg:#0a0e18;--surface:#182036;--glass:rgba(24,32,52,.62)}
+body,.glass,.card{transition-property:background-color,color,transform,box-shadow;transition-duration:.5s}
+[data-theme=dark] .glass,[data-theme=storm] .glass{box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
+[data-theme=dark] .card::before,[data-theme=storm] .card::before{background:radial-gradient(360px circle at var(--mx,50%) var(--my,0%),rgba(140,130,255,.2),transparent 60%)}
+[data-theme=dark] .blob,[data-theme=storm] .blob{opacity:.1}
+[data-theme=dark] #aurora{opacity:.2}[data-theme=storm] #aurora{opacity:.08}
+[data-theme=dark] nav .logo,[data-theme=storm] nav .logo,[data-theme=dark] nav .cta,[data-theme=storm] nav .cta{color:var(--bg)}
+[data-theme=dark] nav button,[data-theme=storm] nav button{background:rgba(255,255,255,.08)}
+[data-theme=dark] .tags span,[data-theme=storm] .tags span{border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .flow,[data-theme=storm] .flow{background:#10162b;border-color:rgba(255,255,255,.1)}
+[data-theme=dark] .cols div,[data-theme=storm] .cols div{background:#1b2240}
+[data-theme=dark] .cols div::after,[data-theme=storm] .cols div::after{opacity:.07}
+[data-theme=dark] .marquee span,[data-theme=storm] .marquee span{color:#3a4266}
+[data-theme=dark] .window img,[data-theme=dark] .phone img,[data-theme=storm] .window img,[data-theme=storm] .phone img,[data-theme=dark] .proj img,[data-theme=storm] .proj img{filter:brightness(.85)}
+
+#themes{position:fixed;z-index:20;right:16px;bottom:16px;display:flex;gap:4px;padding:6px;border-radius:999px}
+#themes button{border:0;background:none;color:var(--soft);font:600 13px/1 inherit;font-family:inherit;padding:10px 14px;border-radius:999px;cursor:pointer;transition:background .35s,transform .35s var(--spring)}
+#themes button:hover{transform:scale(1.07)}
+#themes button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 4px 14px -5px rgba(0,0,0,.35)}
+#storm{position:fixed;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;display:none}
+[data-theme=storm] #storm{display:block}
+
+/* story */
+.story{display:grid;grid-template-columns:.85fr 1.15fr;gap:40px;align-items:start}
+.guide{position:sticky;top:108px;text-align:center}
+.face{width:min(280px,70%);aspect-ratio:1;margin:auto;border-radius:50%;padding:7px;background:conic-gradient(from var(--a),var(--blue),var(--violet),var(--pink),var(--blue));animation:spin 8s linear infinite;box-shadow:var(--lift)}
+.face img{display:block;width:100%;height:100%;border-radius:50%;animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.035) translateY(-3px)}}
+.say{margin:22px auto 0;max-width:340px;min-height:96px;padding:16px 20px;border-radius:24px;font-weight:600;position:relative}
+.say::before{content:"";position:absolute;top:-8px;left:50%;width:16px;height:16px;margin-left:-8px;transform:rotate(45deg);background:var(--surface);border-radius:3px}
+.chapters{list-style:none}
+.chapter{min-height:62vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transform:translateX(30px) scale(.97);transition:opacity .6s,transform .7s var(--spring)}
+.chapter.on{opacity:1;transform:none}
+.chapter b{font-size:clamp(3.4rem,8vw,6rem);line-height:1;letter-spacing:-.05em}
+.chapter h3{font-size:clamp(1.5rem,3vw,2.1rem);margin:8px 0 10px}
+
+/* illusions and puzzles */
+.illu{text-align:center}
+.illu svg{width:100%;height:190px;margin-bottom:12px}
+.illu button,.play button.act{border:0;border-radius:999px;padding:10px 18px;margin-top:14px;font:600 14px/1 inherit;font-family:inherit;cursor:pointer;background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+.truth{opacity:0;transition:opacity .5s}.illu.show .truth{opacity:1}
+.fade{transition:opacity .5s}.illu.show .fade{opacity:.07}
+.spinme{transform-origin:50% 50%;transform-box:fill-box;animation:turn 14s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.play{text-align:center}
+.slide{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;width:min(300px,100%);margin:18px auto 0}
+.slide button{aspect-ratio:1;border:0;border-radius:14px;cursor:pointer;background-image:url(img/avatar.svg);background-size:300% 300%;box-shadow:var(--shadow);transition:transform .3s var(--spring)}
+.slide button:hover{transform:scale(1.04)}
+.slide button.gap{background:var(--surface);opacity:.35;cursor:default}
+.lamps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:min(300px,100%);margin:18px auto 0}
+.lamps button{aspect-ratio:1;border:0;border-radius:24px;cursor:pointer;background:var(--surface);box-shadow:var(--shadow);transition:background .3s,transform .3s var(--spring),box-shadow .3s}
+.lamps button:active{transform:scale(.9)}
+.lamps button[aria-pressed=true]{background:linear-gradient(145deg,#ffe27a,#ff9f43);box-shadow:0 0 34px -2px rgba(255,170,60,.75)}
+.won{min-height:26px;margin-top:10px;font-weight:700;color:var(--violet)}
+
+/* AI lab */
+.proj{padding:14px;display:flex;flex-direction:column}
+.proj img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:top;border-radius:20px;margin-bottom:16px;transition:transform .6s var(--ease)}
+.proj:hover img{transform:translateZ(40px) scale(1.04)}
+.proj h3,.proj p{padding:0 8px}
+.proj .btns{margin-top:auto;padding:16px 8px 6px;gap:8px}
+.proj .btn{padding:10px 18px;font-size:14px}
+
+@media (max-width:900px){.story{grid-template-columns:1fr;gap:10px}.guide{top:74px;z-index:3;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center}.face{width:76px;padding:3px}.say{margin:0;min-height:0;font-size:13.5px;text-align:left;padding:12px 14px}.say::before{display:none}.chapter{min-height:48vh}.s2.illu,.s3.play,.s2.proj,.s3.proj{grid-column:span 6}}
+@media (max-width:620px){#themes{right:50%;transform:translateX(50%);bottom:10px}}
+@media (max-width:620px){#themes{white-space:nowrap}#themes button{padding:9px 12px}.pin,.story,.bento{max-width:100%;min-width:0}.bento>*,.story>*{min-width:0}}
+html,body{overflow-x:clip}
+@media (max-width:620px){nav a{padding:8px 9px;font-size:13px}nav a[href="#work"]{display:none}.chapter{transform:none}}
