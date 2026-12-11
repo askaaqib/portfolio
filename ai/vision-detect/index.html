@@ -1,10 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vision Detect</title><meta name="description" content="Find objects in a photo with boxes and confidence scores. The photo stays on your device."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/vision-detect/cover.png"><link rel="stylesheet" href="style.css"></head>
+<title>Vision Studio</title><meta name="description" content="Find objects in a photo with boxes and confidence scores. The photo stays on your device."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/vision-detect/cover.png"><link rel="stylesheet" href="style.css"><style>h2 small{font-weight:400;color:var(--soft);margin-left:6px;font-size:13px}.th{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--soft)}.c{display:inline-block;margin:3px;padding:4px 12px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid #dfe2ee;background:#fff}.c.off{opacity:.4;text-decoration:line-through}.tot{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e9ebf5}</style></head>
 <body><main>
 <nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/vision-detect">Source on GitHub</a></nav>
-<header><h1>Vision Detect</h1><p>Find objects in a photo with boxes and confidence scores. The photo stays on your device.</p></header>
-<section class="card"><div class="row"><label class="file">Choose a photo<input type="file" id="file" accept="image/*" hidden></label><button class="primary" id="sample">Try a sample</button><span id="status"></span></div></section>
-<section class="card"><canvas id="view" width="900" height="500"></canvas><ul id="out" class="row"></ul></section>
+<header><h1>Vision Studio</h1><p class="lede">Detect objects in a photo or live webcam, track them across frames with stable ids, count what was seen and blur people for privacy.</p></header>
+<section class="card"><div class="row"><label class="file">Choose a photo<input type="file" id="file" accept="image/*" hidden></label><button class="primary" id="sample">Try a sample</button><button id="cam">Start webcam</button><button id="snap" disabled>Save image</button><span id="status"></span></div>
+<div class="row"><label class="th">Confidence <input type="range" id="conf" min="30" max="95" value="60"><b id="confV"></b></label><label class="th"><input type="checkbox" id="blur"> Blur people (privacy)</label><span id="fps"></span></div><div class="row" id="classes"></div></section>
+<div class="two"><section class="card"><canvas id="view" width="900" height="560" style="width:100%"></canvas><video id="video" playsinline muted hidden></video></section>
+<section class="card"><h2>Objects <small>unique objects seen, tracked across frames</small></h2><div id="totals"></div><ul id="out"></ul></section></div>
 <footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
 </main><script type="module" src="app.js"></script></body></html>

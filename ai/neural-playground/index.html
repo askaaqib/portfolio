@@ -1,11 +1,27 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Neural Playground</title><meta name="description" content="A neural network written from scratch in JavaScript. Watch it learn to separate two classes, live."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/neural-playground/cover.png"><link rel="stylesheet" href="style.css"></head>
+<title>Neural Lab</title><meta name="description" content="A neural network written from scratch in JavaScript. Watch it learn to separate two classes, live."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/neural-playground/cover.png"><link rel="stylesheet" href="style.css"><style>.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}.lab .card{margin:0}@media(max-width:820px){.lab{grid-template-columns:1fr}}#board{width:100%;cursor:crosshair}#graph,#curve{width:100%}.controls label{display:flex;align-items:center;gap:10px;margin:10px 0;font-size:14px;color:var(--soft)}.controls input[type=range]{flex:1}.controls select{border:1px solid #dfe2ee;border-radius:10px;padding:7px;font:inherit;background:#fff;margin-left:6px}.controls h2{margin-top:14px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row button{padding:8px 14px;font-size:13.5px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:12px}.stats div{background:#fff;border-radius:14px;padding:10px 14px}.stats small{display:block;color:var(--soft)}.stats b{font-size:1.4rem}h2 small{font-weight:400;color:var(--soft);margin-left:8px;font-size:13px}.chip{border:1px solid #dfe2ee}.chip.on{background:var(--ink);color:#fff}.w{width:54px;border:1px solid #dfe2ee;border-radius:10px;padding:6px;font:inherit;text-align:center}</style></head>
 <body><main>
 <nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/neural-playground">Source on GitHub</a></nav>
-<header><h1>Neural Playground</h1><p>A neural network written from scratch in JavaScript. Watch it learn to separate two classes, live.</p></header>
-<div class="two"><section class="card"><canvas id="board" width="440" height="440"></canvas></section>
-<section class="card"><h2>Data</h2><div class="row" id="sets"></div><h2 style="margin-top:18px">Training</h2><div class="row"><button class="primary" id="play">Train</button><button id="reset">Reset</button></div>
-<p class="row">Epoch <b id="epoch">0</b> · Loss <b id="loss">-</b> · Accuracy <b id="acc">-</b></p><canvas id="curve" width="420" height="120"></canvas></section></div>
+<header><h1>Neural Lab</h1><p class="lede">Train a neural network from scratch in your browser. Pick the data, design the layers, watch it learn, and check it on points it has never seen.</p></header>
+<div class="lab">
+<section class="card"><canvas id="board" width="520" height="520" aria-label="Decision boundary. Click to add points."></canvas>
+<div class="row"><span>Click to add:</span><button id="add0" class="on">blue</button><button id="add1">red</button><button id="clear">Clear points</button></div>
+<p id="hint">Hover the board to light up the network below.</p></section>
+<section class="card controls">
+<h2>Data</h2><div class="row" id="sets"></div>
+<label>Noise <input type="range" id="noise" min="0" max="25" value="4"><b id="noiseV"></b></label>
+<h2>Inputs</h2><div class="row" id="feats"></div>
+<h2>Network</h2><div class="row"><button id="lessL">− layer</button><button id="moreL">+ layer</button><span id="shape"></span></div>
+<div class="row" id="widths"></div>
+<div class="grid2"><label>Activation <select id="act"></select></label><label>Optimiser <select id="opt"><option value="adam">Adam</option><option value="sgd">SGD</option></select></label></div>
+<label>Learning rate <input type="range" id="lr" min="-3" max="-0.5" step="0.1" value="-1.7"><b id="lrV"></b></label>
+<label>L2 regularisation <input type="range" id="l2" min="0" max="0.02" step="0.001" value="0"><b id="l2V"></b></label>
+<div class="row"><button class="primary" id="play">Train</button><button id="one">Step</button><button id="reset">Reset</button></div>
+<div class="row"><button id="save">Export weights</button><button id="load">Import weights</button></div>
+</section></div>
+<section class="card"><h2>Network <small>blue = positive weight, red = negative, thickness = strength</small></h2><canvas id="graph" width="980" height="300"></canvas></section>
+<section class="card"><div class="stats"><div><small>Epoch</small><b id="epoch">0</b></div><div><small>Train loss</small><b id="tl">-</b></div><div><small>Test loss</small><b id="vl">-</b></div><div><small>Train accuracy</small><b id="ta">-</b></div><div><small>Test accuracy</small><b id="va">-</b></div></div>
+<canvas id="curve" width="980" height="170"></canvas><p>Purple: training loss. Orange: loss on 30% of the points the network never trains on. If the two lines drift apart, the network is memorising.</p></section>
 <footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
 </main><script type="module" src="app.js"></script></body></html>

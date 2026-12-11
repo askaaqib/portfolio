@@ -1,10 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Meaning Search</title><meta name="description" content="Search a list of notes by meaning instead of keywords. The model runs in your browser, so your text never leaves it."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/semantic-search/cover.png"><link rel="stylesheet" href="style.css"></head>
+<title>Ask My Docs</title><meta name="description" content="Search a list of notes by meaning instead of keywords. The model runs in your browser, so your text never leaves it."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/semantic-search/cover.png"><link rel="stylesheet" href="style.css"><style>mark{background:#ffe27a;border-radius:4px;padding:0 2px}#answer .big{font-size:1.5rem;font-weight:700;letter-spacing:-.02em;background:linear-gradient(100deg,#0a7aff,#6d4aff,#ff5fa2);-webkit-background-clip:text;background-clip:text;color:transparent}#answer{margin-top:14px;animation:up .5s both}h2 small{font-weight:400;color:var(--soft);margin-left:6px;font-size:13px}.score{margin-left:10px}.tag{font-size:12px;color:var(--soft)}</style></head>
 <body><main>
 <nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/semantic-search">Source on GitHub</a></nav>
-<header><h1>Meaning Search</h1><p>Search a list of notes by meaning instead of keywords. The model runs in your browser, so your text never leaves it.</p></header>
-<div class="two"><section class="card"><h2>Your notes, one per line</h2><textarea id="docs"></textarea></section>
-<section class="card"><h2>Search by meaning</h2><input type="text" id="query" value="how do I get my money back"><div class="row"><button class="primary" id="go">Search</button></div><p id="status"></p><ul id="out"></ul></section></div>
+<header><h1>Ask My Docs</h1><p class="lede">A small retrieval-augmented search. Paste documents, search by meaning, keywords or both, and get an extracted answer with its source.</p></header>
+<div class="two"><section class="card"><h2>Documents <small>paste text or drop .txt / .md files</small></h2><textarea id="docs" style="min-height:300px"></textarea>
+<div class="row"><label class="file">Add files<input type="file" id="files" accept=".txt,.md,text/plain" multiple hidden></label><span id="count"></span></div></section>
+<section class="card"><h2>Ask or search</h2><input type="text" id="query" value="How many days do I have to return an item?" aria-label="Question">
+<div class="row" id="modes" role="group" aria-label="Ranking method"><button data-m="semantic">Meaning</button><button data-m="keyword">Keywords</button><button data-m="hybrid" class="on">Hybrid</button></div>
+<div class="row"><button class="primary" id="go">Search</button><button id="ask">Answer with AI</button></div><p id="status"></p>
+<div id="answer"></div></section></div>
+<div class="two" style="margin-top:18px"><section class="card"><h2>Top passages <small id="timing"></small></h2><ul id="out"></ul></section>
+<section class="card"><h2>Embedding map <small>each dot is a passage; the star is your question</small></h2><canvas id="map" width="560" height="400" style="width:100%"></canvas></section></div>
 <footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
 </main><script type="module" src="app.js"></script></body></html>

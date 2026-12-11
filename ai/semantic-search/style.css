@@ -31,3 +31,12 @@ li{background:#fff;border-radius:14px;padding:12px 14px;animation:up .5s both}
 .score{float:right;font-weight:700;color:var(--violet)}
 canvas{display:block;max-width:100%;border-radius:16px}
 footer{text-align:center;font-size:13px;color:var(--soft);margin-top:30px}
+.agent h2 small{font-weight:600;color:var(--violet);margin-left:8px;font-size:13px}
+.agent .row input{flex:1;min-width:220px}
+.tip{padding:7px 14px!important;font-size:13px!important;font-weight:500!important;color:var(--soft)!important}
+.trace{list-style:none;display:grid;gap:10px;margin-top:14px}
+.trace li{background:#fff;border-radius:14px;padding:12px 14px;border-left:4px solid #b9c0da;animation:up .4s both}
+.trace li.done{border-color:#0ea869}.trace li.failed{border-color:#e0267a}.trace li.running{border-color:#f59e0b}
+.trace b{display:block}.trace span{font-size:13px;color:var(--soft)}.trace p{margin-top:6px;font-size:14px;white-space:pre-wrap}.trace em{display:block;color:#f59e0b;font-size:13px}
+code{background:#eef0f9;border-radius:6px;padding:1px 6px;font-size:12.5px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600}pre{background:#0b1020;color:#cfe0ff;border-radius:12px;padding:12px;overflow:auto;font-size:12.5px;margin:8px 0}

@@ -1,10 +1,19 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Match</title><meta name="description" content="Paste a CV and a job description. See which requirements the CV covers and which it does not. Nothing is uploaded."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/job-match/cover.png"><link rel="stylesheet" href="style.css"></head>
+<title>ATS Lab</title><meta name="description" content="Paste a CV and a job description. See which requirements the CV covers and which it does not. Nothing is uploaded."><meta property="og:image" content="https://hafiz-aqib-akhtar.netlify.app/ai/job-match/cover.png"><link rel="stylesheet" href="style.css"><style>h2 small{font-weight:400;color:var(--soft);margin-left:6px;font-size:13px}.chip{display:inline-block;margin:4px;padding:5px 12px;border-radius:999px;font-size:13.5px;font-weight:600;animation:up .5s both}.chip.y{background:#d9f7e8;color:#0a7a4d}.chip.n{background:#ffe3ec;color:#b3174f}.chip.x{background:#eceef8;color:#566079}.th{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--soft);margin-bottom:12px}.th input{flex:1;max-width:260px}#num{font-family:inherit}.score{margin-left:10px}li p{font-size:14px;margin-top:4px}</style></head>
 <body><main>
 <nav class="top"><a href="/#ai">← Portfolio</a><a href="https://github.com/askaaqib/job-match">Source on GitHub</a></nav>
-<header><h1>Job Match</h1><p>Paste a CV and a job description. See which requirements the CV covers and which it does not. Nothing is uploaded.</p></header>
-<div class="two"><section class="card"><h2>CV, one fact per line</h2><textarea id="cv"></textarea></section><section class="card"><h2>Job requirements, one per line</h2><textarea id="job"></textarea></section></div>
-<section class="card" style="margin-top:18px"><div class="row"><button class="primary" id="go">Check match</button><span id="status"></span></div><ul id="out" class="row"></ul></section>
+<header><h1>ATS Lab</h1><p class="lede">Score a CV against a job description. Keywords, meaning match per requirement, a skills radar, quality checks and honest advice on gaps.</p></header>
+<div class="two"><section class="card"><h2>Your CV <small>plain text</small></h2><textarea id="cv" style="min-height:300px"></textarea></section>
+<section class="card"><h2>Job description <small>paste the whole advert</small></h2><textarea id="job" style="min-height:300px"></textarea></section></div>
+<div class="row" style="justify-content:center;margin:20px 0"><button class="primary" id="go">Analyse match</button><button id="export" disabled>Download report</button><span id="status"></span></div>
+<div id="result" hidden>
+<div class="two"><section class="card" style="text-align:center"><h2>Overall match</h2><svg id="ring" viewBox="0 0 200 200" width="200" role="img" aria-label="Match score"><circle cx="100" cy="100" r="84" fill="none" stroke="#e9ebf5" stroke-width="16"/><circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="url(#g)" stroke-width="16" stroke-linecap="round" stroke-dasharray="528" stroke-dashoffset="528" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset 1.4s cubic-bezier(.2,.8,.2,1)"/><defs><linearGradient id="g"><stop offset="0" stop-color="#0a7aff"/><stop offset=".6" stop-color="#6d4aff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs><text id="num" x="100" y="112" text-anchor="middle" font-size="44" font-weight="700" fill="currentColor">0</text></svg>
+<p id="split"></p></section>
+<section class="card"><h2>Skills by area</h2><svg id="radar" viewBox="0 0 320 260" width="100%" role="img" aria-label="Skill coverage by area"></svg></section></div>
+<div class="two" style="margin-top:18px"><section class="card"><h2>Keywords <small>from a dictionary of 80+ skills</small></h2><div id="chips"></div></section>
+<section class="card"><h2>CV quality</h2><ul id="checks"></ul></section></div>
+<section class="card" style="margin-top:18px"><h2>Requirement by requirement <small>matched by meaning</small></h2><label class="th">Match threshold <input type="range" id="thr" min="20" max="70" value="35"><b id="thrV"></b></label><ul id="out"></ul></section>
+<section class="card"><h2>Gaps</h2><ul id="gaps"></ul></section></div>
 <footer>Personal project by Hafiz Aqib Akhtar, built with AI-assisted development.</footer>
 </main><script type="module" src="app.js"></script></body></html>
