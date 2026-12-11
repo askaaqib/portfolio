@@ -154,12 +154,68 @@ footer{text-align:center;font-size:13.5px;color:var(--faint);padding:0 20px 36px
 .js .reveal.in{opacity:1;translate:0 0;scale:1}
 .rise{animation:rise 1s var(--ease) both;animation-delay:var(--d,0s)}
 @keyframes rise{from{opacity:0;transform:translateY(34px);filter:blur(10px)}}
+/* wow layer */
+#net{position:absolute;left:0;top:0;width:100%;height:760px;z-index:-1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+h1 .word{display:inline-block;white-space:nowrap;margin:0;padding:0;font-size:1em}
+h1 .ch{display:inline-block;font-size:1em;margin:0;padding:0;transform-origin:50% 100%;animation:flip .9s var(--spring) both;animation-delay:calc(var(--n)*45ms + .1s)}
+@keyframes flip{from{opacity:0;transform:perspective(500px) translateY(.5em) rotateX(-90deg);filter:blur(8px)}}
+h1 .grad{animation:sheen 7s ease-in-out infinite alternate,rise 1s var(--ease) .75s both}
+.window,.phone{animation:fly 1.4s var(--ease) .5s backwards}
+.phone{animation-name:flyphone;animation-delay:.9s}
+@keyframes fly{from{opacity:0;transform:translateY(90px) rotateX(35deg) scale(.86)}}
+@keyframes flyphone{from{opacity:0;transform:translate3d(120px,90px,300px) rotateY(-55deg)}}
+.btn{transition:transform .45s var(--spring),box-shadow .45s,translate .35s var(--ease)}
+.feature::after,.contact::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;pointer-events:none;background:conic-gradient(from var(--a),transparent 0 60%,var(--blue),var(--violet),var(--pink),transparent);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.contact{position:relative}
+
+.flow{position:relative;padding:16px;border-radius:22px;background:linear-gradient(160deg,#fff,#eef0f9);border:1px solid #e6e8f2;box-shadow:var(--lift);transform:translateZ(50px) rotateY(-7deg);transition:transform .6s var(--ease)}
+.feature:hover .flow{transform:translateZ(60px) rotateY(0)}
+.cols{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.cols div{height:238px;border-radius:14px;background:#e9ebf5;padding:10px 8px;font-size:11px;font-weight:700;color:var(--soft)}
+.cols div::after{content:"";display:block;margin-top:118px;height:62px;border-radius:10px;background:#fff;opacity:.65}
+.mover{position:absolute;top:56px;left:16px;width:calc((100% - 56px)/4);height:100px;padding:10px;border-radius:12px;background:#fff;box-shadow:0 14px 28px -10px rgba(60,50,160,.45);font-size:11px;line-height:1.45;color:var(--soft);transition:transform .8s var(--spring)}
+.mover b{display:block;color:var(--ink);font-size:12px}
+.mover em{display:inline-block;margin-top:7px;font-style:normal;font-weight:700;color:#fff;border-radius:999px;padding:2px 9px;background:var(--violet);transition:background .4s}
+
+.globe{position:relative;height:420px;max-width:640px;margin:0 auto 34px;cursor:grab;touch-action:pan-y;user-select:none}
+.globe:active{cursor:grabbing}
+.globe::before{content:"";position:absolute;inset:8% 20%;border-radius:50%;background:radial-gradient(closest-side,rgba(109,74,255,.2),transparent)}
+.globe span{position:absolute;left:50%;top:50%;padding:9px 17px;border-radius:999px;background:#fff;box-shadow:var(--shadow);font-weight:700;font-size:15px;white-space:nowrap;will-change:transform}
+/* aurora, spotlight, exploded view */
+#aurora{position:absolute;left:0;top:0;width:100%;height:900px;z-index:-1;pointer-events:none;opacity:.75;-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent)}
+nav button{border:0;background:rgba(11,16,32,.06);font:600 12px/1 inherit;font-family:inherit;color:var(--soft);padding:9px 11px;border-radius:999px;cursor:pointer}
+dialog{margin:14vh auto auto;width:min(560px,calc(100vw - 28px));border:1px solid var(--edge);border-radius:26px;padding:10px;background:rgba(255,255,255,.82);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:0 50px 120px -30px rgba(30,30,100,.5);color:var(--ink)}
+dialog[open]{animation:spot .45s var(--spring)}
+@keyframes spot{from{opacity:0;transform:translateY(-18px) scale(.94)}}
+dialog::backdrop{background:rgba(30,34,70,.22);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog input{width:100%;border:0;background:none;font:500 19px inherit;font-family:inherit;padding:14px 14px 16px;outline:none;color:var(--ink);border-bottom:1px solid rgba(11,16,32,.08)}
+#results{list-style:none;max-height:46vh;overflow:auto;padding-top:8px}
+#results li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:14px;cursor:pointer;font-weight:600}
+#results li span{color:var(--faint);font-weight:500;font-size:14px}
+#results li[aria-selected=true]{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+#results li[aria-selected=true] span{color:rgba(255,255,255,.8)}
+
+#inside{height:300vh;padding-top:0!important;margin-top:112px}
+.pin{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1fr 1.15fr;align-content:center;align-items:center;gap:20px}
+.pin .head{grid-column:1/-1;margin:0 0 10px}
+.layers{list-style:none;display:grid;gap:10px}
+.layers li{padding:16px 20px;border-radius:20px;border:1px solid transparent;opacity:.42;transition:opacity .4s,transform .5s var(--spring),background .4s,box-shadow .4s}
+.layers li.on{opacity:1;background:#fff;box-shadow:var(--shadow);transform:translateX(10px)}
+.layers b{display:block}.layers span{font-size:14.5px;color:var(--soft)}
+.explode{height:430px;position:relative;perspective:1800px}
+.iso{position:absolute;left:50%;top:50%;width:min(330px,70%);aspect-ratio:1.25;transform-style:preserve-3d;transform:translate(-50%,-50%) rotateX(58deg) rotateZ(var(--spin,-38deg))}
+.plate{position:absolute;inset:0;border-radius:26px;display:grid;align-content:end;justify-content:center;padding-bottom:14px;text-align:center;font-weight:750;font-size:21px;line-height:1.2;color:#fff;border:1px solid rgba(255,255,255,.6);box-shadow:0 30px 50px -24px rgba(40,30,120,.55),inset 0 1px 0 rgba(255,255,255,.5);transform:translateZ(var(--z,0px));transition:filter .4s,opacity .4s;opacity:.82}
+.plate.on{opacity:1;filter:saturate(1.35) brightness(1.04);border:2px solid #fff}
+.plate small{display:block;font-size:12px;font-weight:600;opacity:.85}
 a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
 
 @media (max-width:900px){
   .s2,.s3,.s4{grid-column:span 6}
+  #inside .layers li{font-size:15px}
   .feature{grid-template-columns:1fr;padding:26px}
-  .shot,.feature:hover .shot{transform:none}
+  .flow,.feature:hover .flow{transform:none}
   .stats{grid-template-columns:repeat(2,1fr)}
   .chip{display:none}
   .phone{right:-6px;width:23%;padding:14px 4px 4px;border-radius:20px}
@@ -172,6 +228,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   .hero{padding-top:92px}
   .stage{margin-top:44px;margin-bottom:30px}
   .seg button{font-size:12.5px}
+  nav button{display:none}
+  .pin{grid-template-columns:1fr;gap:4px}
+  .pin .head p:last-child{display:none}
+  .layers{gap:2px}
+  .layers li{padding:7px 14px}
+  .layers li span{display:none}
+  .layers li.on span{display:block;font-size:13px}
+  .explode{height:300px}
+  .globe{height:320px}
+  .globe span{font-size:13px;padding:6px 12px}
+  .mover{font-size:9px;padding:7px}
+  .mover b{font-size:10px}
+  .mover em{padding:1px 5px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -199,20 +268,24 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
   <a href="#projects">Projects</a>
   <a href="#skills">Skills</a>
   <a class="hide" href="https://github.com/askaaqib">GitHub</a>
+  <button id="find" aria-label="Search this site">Ctrl K</button>
   <a class="cta" href="#contact">Contact</a>
 </nav>
+<dialog id="spot" aria-label="Search this site"><input id="q" placeholder="Search or jump to…" autocomplete="off" aria-label="Search"><ul id="results" role="listbox"></ul></dialog>
 
+<canvas id="aurora" aria-hidden="true"></canvas>
+<canvas id="net" aria-hidden="true"></canvas>
 <main id="top">
   <header class="wrap hero">
     <div class="pill glass rise"><span class="live"></span>Open to remote work and relocation · Islamabad, Pakistan</div>
-    <h1 class="rise" style="--d:.08s">Hafiz Aqib Akhtar<span class="grad">Senior Full Stack Developer</span></h1>
+    <h1 id="title">Hafiz Aqib Akhtar<span class="grad">Senior Full Stack Developer</span></h1>
     <p class="lead rise" style="--d:.18s">10 years of web experience, mostly PHP and Laravel with React and Vue on the front end. I lead a development team and I am comfortable taking over an existing codebase.</p>
     <div class="btns rise" style="--d:.28s">
       <a class="btn primary" href="mailto:askaaqib@gmail.com">Email me</a>
       <a class="btn glass" href="#projects">See my projects</a>
     </div>
 
-    <div class="stage rise" style="--d:.4s">
+    <div class="stage">
       <div class="rig" id="rig">
         <div class="window">
           <div class="bar"><i></i><i></i><i></i><b>aqib-dispatch-board.netlify.app</b></div>
@@ -286,7 +359,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
             <a class="btn glass" href="https://github.com/askaaqib/dispatch-board">Source code</a>
           </div>
         </div>
-        <div class="shot"><img src="img/board.png" alt="Dispatch Board screenshot" loading="lazy" width="2560" height="1600"></div>
+        <div class="flow" role="img" aria-label="Animation of a job moving from booked to delivered">
+          <div class="cols"><div>Booked</div><div>Assigned</div><div>In transit</div><div>Delivered</div></div>
+          <div class="mover" id="mover"><b>Toyota RAV4</b><span>Toronto → Ottawa</span><br><em>Booked</em></div>
+        </div>
       </article>
       <article class="card glass reveal s3">
         <span class="ico i1"><svg><use href="#search"/></svg></span>
@@ -301,11 +377,32 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
     </div>
   </section>
 
+  <section id="inside" class="wrap">
+    <div class="pin">
+      <div class="head"><p class="kicker grad">Inside Dispatch Board</p><h2>Four layers, one flow</h2><p>Scroll to take it apart.</p></div>
+      <ol class="layers">
+        <li class="on"><b>Next.js interface</b><span>Book a job, assign a driver and move it along the board.</span></li>
+        <li><b>NestJS API</b><span>Validates input, refuses skipped steps and requires a driver.</span></li>
+        <li><b>Prisma</b><span>Typed queries. The status change and its history are written in one transaction.</span></li>
+        <li><b>PostgreSQL</b><span>Stores the jobs and every status event.</span></li>
+      </ol>
+      <div class="explode" aria-hidden="true">
+        <div class="iso" id="iso">
+          <div class="plate" style="background:linear-gradient(135deg,#334155,#0b1020)"><span>PostgreSQL<small>data</small></span></div>
+          <div class="plate" style="background:linear-gradient(135deg,#48dbe6,#0891b2)"><span>Prisma<small>data access</small></span></div>
+          <div class="plate" style="background:linear-gradient(135deg,#ff8ab8,#f0367f)"><span>NestJS<small>API</small></span></div>
+          <div class="plate on" style="background:linear-gradient(135deg,#3aa0ff,#6d4aff)"><span>Next.js<small>interface</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="skills" class="wrap">
     <div class="head reveal">
       <p class="kicker grad">Skills</p>
       <h2>My toolkit</h2>
     </div>
+    <div class="globe reveal" id="globe" aria-hidden="true"></div>
     <div class="reveal">
       <div class="seg glass" role="tablist" aria-label="Skill groups">
         <i id="thumb" aria-hidden="true"></i>
@@ -402,6 +499,177 @@ tabs.forEach((tab, i) => tab.addEventListener('click', () => {
   panels.forEach((p, j) => p.hidden = i !== j);
   thumb.style.transform = `translateX(${i * 100}%)`;
 }));
+
+// name flips in letter by letter
+const title = document.getElementById('title'), name = title.firstChild;
+title.setAttribute('aria-label', title.textContent.replace('Akhtar', 'Akhtar, '));
+let n = 0;
+const letters = document.createDocumentFragment();
+name.textContent.trim().split(' ').forEach((word, i) => {
+  if (i) letters.append(' ');
+  const w = document.createElement('span'); w.className = 'word'; w.setAttribute('aria-hidden', 'true');
+  [...word].forEach(c => { const l = document.createElement('span'); l.className = 'ch'; l.style.setProperty('--n', n++); l.textContent = c; w.append(l); });
+  letters.append(w);
+});
+name.replaceWith(letters);
+
+// run a loop only while its element is on screen
+function whileVisible(el, frame){
+  let on = false, id = 0;
+  const loop = t => { frame(t); id = requestAnimationFrame(loop); };
+  new IntersectionObserver(([e]) => {
+    if (e.isIntersecting && !on) { on = true; id = requestAnimationFrame(loop); }
+    else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(id); }
+  }).observe(el);
+}
+
+// constellation behind the hero
+const net = document.getElementById('net'), ctx = net.getContext('2d');
+let dots = [], W = 0, H = 0, mx = -999, my = -999;
+function size(){
+  const r = devicePixelRatio || 1; W = net.clientWidth; H = net.clientHeight;
+  net.width = W * r; net.height = H * r; ctx.setTransform(r, 0, 0, r, 0, 0);
+  dots = Array.from({length: W < 700 ? 28 : 75}, () => ({x: Math.random() * W, y: Math.random() * H, u: (Math.random() - .5) * .35, v: (Math.random() - .5) * .35}));
+}
+function draw(){
+  ctx.clearRect(0, 0, W, H);
+  dots.forEach((d, i) => {
+    d.x = (d.x + d.u + W) % W; d.y = (d.y + d.v + H) % H;
+    ctx.fillStyle = 'rgba(109,74,255,.45)'; ctx.beginPath(); ctx.arc(d.x, d.y, 1.7, 0, 7); ctx.fill();
+    for (let j = i + 1; j <= dots.length; j++) {
+      const e = dots[j] || {x: mx, y: my}, far = Math.hypot(d.x - e.x, d.y - e.y), reach = dots[j] ? 115 : 190;
+      if (far < reach) { ctx.strokeStyle = `rgba(90,90,255,${(1 - far / reach) * .28})`; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(e.x, e.y); ctx.stroke(); }
+    }
+  });
+}
+size(); addEventListener('resize', size);
+if (!still) whileVisible(net, draw);
+
+// spinning skill globe, drag to turn it
+const globe = document.getElementById('globe');
+const names = ['Laravel','PHP','React','Vue.js','JavaScript','MySQL','PostgreSQL','Docker','REST APIs','Git','Linux','React Native','CodeIgniter','Payments','Code review','Leadership'];
+const tags = names.map((t, i) => {
+  const el = document.createElement('span'); el.textContent = t; globe.append(el);
+  const y = 1 - 2 * (i + .5) / names.length, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+  return {el, x: Math.cos(a) * r, y, z: Math.sin(a) * r};
+});
+let vx = .0035, vy = .0012, grab = null;
+function turn(){
+  const R = Math.min(globe.clientWidth * .38, 230), K = globe.clientHeight * .42;
+  tags.forEach(p => {
+    let {x, y, z} = p;
+    [x, z] = [x * Math.cos(vx) - z * Math.sin(vx), x * Math.sin(vx) + z * Math.cos(vx)];
+    [y, z] = [y * Math.cos(vy) - z * Math.sin(vy), y * Math.sin(vy) + z * Math.cos(vy)];
+    Object.assign(p, {x, y, z});
+    const depth = (z + 2) / 3;
+    p.el.style.transform = `translate(-50%,-50%) translate(${x * R}px,${y * K}px) scale(${.55 + depth * .6})`;
+    p.el.style.opacity = .25 + depth * .75;
+    p.el.style.zIndex = Math.round(depth * 100);
+    p.el.style.color = z > .55 ? 'var(--violet)' : 'var(--ink)';
+  });
+  if (!grab) { vx += (.0035 - vx) * .02; vy += (.0012 - vy) * .02; }
+}
+turn();
+if (!still) whileVisible(globe, turn);
+globe.addEventListener('pointerdown', e => { grab = e; globe.setPointerCapture(e.pointerId); });
+globe.addEventListener('pointermove', e => { if (!grab) return; vx = (e.clientX - grab.clientX) * .006; vy = (e.clientY - grab.clientY) * .006; grab = e; });
+['pointerup', 'pointercancel'].forEach(t => globe.addEventListener(t, () => grab = null));
+
+// a job travelling across the board
+const mover = document.getElementById('mover'), tag = mover.querySelector('em');
+const steps = [['Booked', '#6d4aff'], ['Assigned', '#f59e0b'], ['In transit', '#0a7aff'], ['Delivered', '#10b981']];
+let step = 0, last = 0;
+if (!still) whileVisible(mover.parentNode, t => {
+  if (t - last < 1600) return;
+  last = t; step = (step + 1) % 4;
+  mover.style.transform = `translateX(calc(${step * 100}% + ${step * 8}px)) rotate(${step % 2 ? 2 : -2}deg)`;
+  tag.textContent = steps[step][0]; tag.style.background = steps[step][1];
+});
+
+// magnetic buttons, drifting hero cards, pointer for the constellation
+if (mouse && !still) {
+  $$('.btn').forEach(b => {
+    b.addEventListener('pointermove', e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .25}px ${(e.clientY - r.top - r.height / 2) * .35}px`; });
+    b.addEventListener('pointerleave', () => b.style.translate = '');
+  });
+  addEventListener('pointermove', e => { mx = e.pageX; my = e.pageY; }, {passive: true});
+}
+if (!still) addEventListener('scroll', () => $$('.chip').forEach((c, i) => c.style.translate = `0 ${-Math.min(scrollY, 900) * (.05 + i * .04)}px`), {passive: true});
+
+// exploded view: scrolling pulls the layers apart and lights each one in turn
+const inside = document.getElementById('inside'), iso = document.getElementById('iso');
+const plates = $$('.plate').reverse(), rows = $$('.layers li');
+function explode(){
+  const r = inside.getBoundingClientRect();
+  const t = Math.min(Math.max(-r.top / (r.height - innerHeight), 0), 1);
+  const gap = (innerWidth < 620 ? 18 : 24) + (innerWidth < 620 ? 40 : 66) * (still ? 1 : Math.min(t * 3, 1));
+  const on = Math.min(3, Math.floor(t * 4));
+  plates.forEach((el, i) => { el.style.setProperty('--z', (1.5 - i) * gap + 'px'); el.classList.toggle('on', i === on); });
+  rows.forEach((el, i) => el.classList.toggle('on', i === on));
+  if (!still) iso.style.setProperty('--spin', (-52 + t * 30) + 'deg');
+}
+addEventListener('scroll', explode, {passive: true}); addEventListener('resize', explode); explode();
+
+// WebGL aurora; the page works without it
+(function(){
+  const c = document.getElementById('aurora'), gl = c.getContext('webgl', {premultipliedAlpha: false});
+  if (!gl) return;
+  const shader = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, `precision mediump float;uniform vec2 r;uniform float t;
+    float wave(vec2 u,float s){return sin(u.x*3.1+t*s)+sin(u.y*4.3-t*s*.7)+sin((u.x+u.y)*2.4+t*s*.5);}
+    void main(){vec2 u=gl_FragCoord.xy/r;vec2 w=u+.12*vec2(sin(u.y*5.+t*.3),cos(u.x*4.-t*.25));
+    float a=smoothstep(-.2,2.2,wave(w,.35)),b=smoothstep(0.,2.4,wave(w.yx*1.3,.27)),d=smoothstep(.4,2.6,wave(w*1.7,.21));
+    vec3 col=vec3(.961,.965,.984);col=mix(col,vec3(.66,.81,1.),a);col=mix(col,vec3(.80,.72,1.),b*.85);col=mix(col,vec3(1.,.80,.89),d*.8);
+    gl_FragColor=vec4(col,1.);}`));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
+  const res = gl.getUniformLocation(prog, 'r'), time = gl.getUniformLocation(prog, 't');
+  const render = t => {
+    const w = Math.round(c.clientWidth / 4), h = Math.round(c.clientHeight / 4);
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
+    gl.uniform2f(res, w, h); gl.uniform1f(time, t / 1000); gl.drawArrays(gl.TRIANGLES, 0, 3);
+  };
+  render(0);
+  if (!still) whileVisible(c, render);
+})();
+
+// Spotlight-style search: Ctrl/Cmd + K
+const spot = document.getElementById('spot'), q = document.getElementById('q'), results = document.getElementById('results');
+const go = url => () => location.href = url;
+const commands = [
+  ['Work', 'Section', go('#work')], ['Projects', 'Section', go('#projects')], ['Inside Dispatch Board', 'Section', go('#inside')],
+  ['Skills', 'Section', go('#skills')], ['Contact', 'Section', go('#contact')],
+  ['Live demo', 'Dispatch Board', go('https://aqib-dispatch-board.netlify.app')], ['GitHub', 'askaaqib', go('https://github.com/askaaqib')],
+  ['LinkedIn', 'Profile', go('https://www.linkedin.com/in/askaaqib')], ['Email me', 'askaaqib@gmail.com', go('mailto:askaaqib@gmail.com')],
+];
+let found = [], pick = 0;
+function list(){
+  const term = q.value.trim().toLowerCase();
+  found = commands.filter(c => (c[0] + ' ' + c[1]).toLowerCase().includes(term));
+  pick = Math.max(0, Math.min(pick, found.length - 1));
+  results.replaceChildren(...found.map(([label, hint, run], i) => {
+    const li = document.createElement('li'), small = document.createElement('span');
+    li.textContent = label; small.textContent = hint; li.append(small);
+    li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === pick);
+    li.onclick = () => { spot.close(); run(); };
+    return li;
+  }));
+}
+const open_ = () => { if (spot.open) return; q.value = ''; pick = 0; list(); spot.showModal(); };
+document.getElementById('find').onclick = open_;
+addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); spot.open ? spot.close() : open_(); } });
+q.addEventListener('input', () => { pick = 0; list(); });
+q.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); pick = (pick + (e.key === 'ArrowDown' ? 1 : found.length - 1)) % (found.length || 1); list(); }
+  if (e.key === 'Enter' && found[pick]) { spot.close(); found[pick][2](); }
+});
+spot.addEventListener('click', e => { if (e.target === spot) spot.close(); });
 
 const track = document.getElementById('track');
 track.innerHTML += track.innerHTML;
