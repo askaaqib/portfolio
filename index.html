@@ -249,6 +249,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 }
 </style>
 <link rel="stylesheet" href="extra.css">
+<link rel="stylesheet" href="extra2.css">
 </head>
 <body>
 <div class="sky" aria-hidden="true"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="dots"></div></div>
@@ -278,6 +279,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 </nav>
 <dialog id="spot" aria-label="Search this site"><input id="q" placeholder="Search or jump to…" autocomplete="off" aria-label="Search"><ul id="results" role="listbox"></ul></dialog>
 
+<div id="progress" aria-hidden="true"></div><div id="glow" aria-hidden="true"></div><ol id="rail" aria-label="Sections"></ol>
 <canvas id="aurora" aria-hidden="true"></canvas>
 <canvas id="net" aria-hidden="true"></canvas>
 <main id="top">
@@ -289,6 +291,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
       <a class="btn primary" href="mailto:askaaqib@gmail.com">Email me</a>
       <a class="btn glass" href="#projects">See my projects</a>
     </div>
+    <section class="agentbar glass rise" id="pa" style="--d:.38s" aria-label="Ask my portfolio">
+      <div class="ab-head"><span class="ab-dot"></span><b>Ask my portfolio</b><small>an agent that runs on this page, no server</small></div>
+      <form id="paForm" class="ab-row"><input id="paIn" type="text" autocomplete="off" aria-label="Tell the agent what to do" placeholder="Try: show the AI projects then switch to storm"><button class="btn primary" type="submit">Run</button></form>
+      <div class="ab-tips"><button type="button">Show the AI projects then switch to storm</button><button type="button">What is your experience</button><button type="button">Play the puzzle</button><button type="button">Am I a good fit for a Laravel role</button></div>
+      <ol id="paOut" class="ab-out" aria-live="polite"></ol>
+    </section>
 
     <div class="stage">
       <div class="rig" id="rig">
@@ -397,6 +405,19 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offse
 
   <section id="ai" class="wrap">
     <div class="head reveal"><p class="kicker grad">AI lab</p><h2>Five AI experiments, each an agent service</h2><p>Each runs in your browser, with no server or API key, and each exposes its tools to an agent: type a goal, watch the plan and the tool calls. Built with AI-assisted development.</p></div>
+    <div class="agentflow reveal" aria-label="How the agent-as-a-service pattern works">
+      <svg viewBox="0 0 900 150" role="img" aria-label="Goal goes to a planner, then to tools, then back as a trace">
+        <defs><linearGradient id="fg" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="900" y2="0"><stop offset="0" stop-color="#0a7aff"/><stop offset=".55" stop-color="#6d4aff"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient></defs>
+        <path id="fp" d="M110 75 H300 M410 75 H600 M710 75 H790" stroke="url(#fg)" stroke-width="3" fill="none" stroke-dasharray="6 8" class="dash"/>
+        <g class="node"><rect x="10" y="38" width="100" height="74" rx="20"/><text x="60" y="70">Goal</text><text x="60" y="92" class="s">plain words</text></g>
+        <g class="node"><rect x="300" y="38" width="110" height="74" rx="20"/><text x="355" y="70">Planner</text><text x="355" y="92" class="s">one step per clause</text></g>
+        <g class="node"><rect x="600" y="38" width="110" height="74" rx="20"/><text x="655" y="70">Tools</text><text x="655" y="92" class="s">the app's own code</text></g>
+        <g class="node"><rect x="790" y="38" width="100" height="74" rx="20"/><text x="840" y="70">Trace</text><text x="840" y="92" class="s">every observation</text></g>
+        <circle r="7" fill="#6d4aff" class="pulse"><animateMotion dur="4.5s" repeatCount="indefinite" path="M110 75 H300 M410 75 H600 M710 75 H790"/></circle>
+      </svg>
+      <ol class="steps"><li><b>Goal</b>plain words</li><li><b>Planner</b>one step per clause</li><li><b>Tools</b>the app's own code</li><li><b>Trace</b>every observation</li></ol>
+      <p>Every project describes itself as a set of tools. The same contract works from the page, from another page on the site (JSON-RPC over <code>postMessage</code>) or from a person typing a goal.</p>
+    </div>
     <div class="bento">
       <article class="card glass reveal proj s3"><img src="ai/neural-playground/cover.png" alt="Neural Lab cover" loading="lazy" width="1200" height="800"><h3>Neural Lab</h3><p>A neural network written from scratch. Pick data, design layers, watch it learn, and score it on unseen points.</p><p class="chips"><small>Backprop · Adam · 5 datasets · Agent-as-a-service</small></p>
         <div class="btns"><a class="btn primary" href="ai/neural-playground/">Live demo</a><a class="btn glass" href="https://github.com/askaaqib/neural-playground">Code</a></div></article>
@@ -720,5 +741,6 @@ const track = document.getElementById('track');
 track.innerHTML += track.innerHTML;
 </script>
 <script src="extra.js"></script>
+<script type="module" src="extra2.js"></script>
 </body>
 </html>
